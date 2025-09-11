@@ -104,17 +104,17 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
-require("mason").setup()
-require("mason-lspconfig").setup()
-local rt = require("rust-tools")
-rt.setup({
-	server = {
-		on_attach = function(_, bufnr)
-			vim.keymap.set("n", "<C-space>", rt.hover_actions.hover_actions, { buffer = bufnr })
-			vim.keymap.set("n", "<Leader>a", rt.code_action_group.code_action_group, { buffer = bufnr })
-		end,
-	},
-})
+--require("mason").setup()
+--require("mason-lspconfig").setup()
+--local rt = require("rust-tools")
+--rt.setup({
+--	server = {
+--		on_attach = function(_, bufnr)
+--			vim.keymap.set("n", "<C-space>", rt.hover_actions.hover_actions, { buffer = bufnr })
+--			vim.keymap.set("n", "<Leader>a", rt.code_action_group.code_action_group, { buffer = bufnr })
+--		end,
+--	},
+--})
 local cmp = require("cmp")
 cmp.setup({
 	snippet = {
@@ -157,3 +157,4 @@ cmp.setup({
 	-- maybe continue working this from here:
 	--https://rsdlt.github.io/posts/rust-nvim-ide-guide-walkthrough-development-debug/
 })
+
